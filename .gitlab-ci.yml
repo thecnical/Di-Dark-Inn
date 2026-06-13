@@ -1,0 +1,14 @@
+# Run pipelines only on main; deploy the site to GitLab Pages
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - mkdir -p public
+    - cp -r *.html css js public/
+  artifacts:
+    paths:
+      - public
